@@ -194,9 +194,7 @@ st.markdown("""
 def load_and_process_data():
     """Enhanced data loading with comprehensive error handling"""
     try:
-        # Corrected GitHub raw file URL
-        url = "https://raw.githubusercontent.com/Kushal-Narendracumar7/GTD_Analysis/main/preprocessed_globalterrorismDB.csv"
-        df = pd.read_csv(url)
+        df = pd.read_csv('preprocessed_globalterrorismDB.csv')
         
         
         
