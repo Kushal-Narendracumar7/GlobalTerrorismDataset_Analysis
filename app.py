@@ -194,8 +194,8 @@ st.markdown("""
 def load_and_process_data():
     """Enhanced data loading with comprehensive error handling"""
     try:
-        # Option 1: Fixed GitHub URL (remove the spaces)
-        url = "http://github.com/Kushal-Narendracumar7/GTD_Analysis/releases/download/%23GlobalTerrorismDB/preprocessed_globalterrorismDB.csv"
+        # Corrected GitHub raw file URL
+        url = "https://raw.githubusercontent.com/Kushal-Narendracumar7/GTD_Analysis/main/preprocessed_globalterrorismDB.csv"
         df = pd.read_csv(url)
         
         

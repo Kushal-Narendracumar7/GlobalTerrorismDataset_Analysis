@@ -1,3 +1,5 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
+global_terrorismDB.csv filter=lfs diff=lfs merge=lfs -text
 preprocessed_globalterrorismDB.csv filter=lfs diff=lfs merge=lfs -text
+globalterrorismDB.csv filter=lfs diff=lfs merge=lfs -text
 globalterrorismDB.csv !text -filter -merge -diff
