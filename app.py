@@ -195,49 +195,11 @@ def load_and_process_data():
     """Enhanced data loading with comprehensive error handling"""
     try:
         # Option 1: Fixed GitHub URL (remove the spaces)
-        url = "https://github.com/Kushal-Narendracumar7/GTD_Analysis/releases/download/%23GlobalTerrorismDB/preprocessed_globalterrorismDB.csv"
+        url = "http://github.com/Kushal-Narendracumar7/GTD_Analysis/releases/download/%23GlobalTerrorismDB/preprocessed_globalterrorismDB.csv"
+        df = pd.read_csv(url)
         
-        # Option 2: Alternative - try multiple data sources
-        urls_to_try = [
-            "https://github.com/Kushal-Narendracumar7/GTD_Analysis/releases/download/%23GlobalTerrorismDB/preprocessed_globalterrorismDB.csv",
-            # Add backup URLs if available
-            "https://raw.githubusercontent.com/Kushal-Narendracumar7/GTD_Analysis/main/preprocessed_globalterrorismDB.csv",
-        ]
         
-        df = None
-        for url in urls_to_try:
-            try:
-                st.info(f"Attempting to load data from: {url[:60]}...")
-                df = pd.read_csv(url)
-                if not df.empty:
-                    st.success(f"✅ Successfully loaded {len(df):,} records from online source")
-                    break
-            except Exception as url_error:
-                st.warning(f"Failed to load from URL: {str(url_error)[:100]}...")
-                continue
         
-        # Option 3: Fallback to local file upload
-        if df is None or df.empty:
-            st.error("❌ Could not load data from online sources.")
-            st.markdown("### 📁 Upload Your Dataset")
-            st.markdown("Please upload the `preprocessed_globalterrorismDB.csv` file:")
-            
-            uploaded_file = st.file_uploader(
-                "Choose CSV file", 
-                type="csv",
-                help="Upload the Global Terrorism Database CSV file"
-            )
-            
-            if uploaded_file is not None:
-                try:
-                    df = pd.read_csv(uploaded_file)
-                    st.success(f"✅ Successfully loaded {len(df):,} records from uploaded file")
-                except Exception as upload_error:
-                    st.error(f"Error reading uploaded file: {upload_error}")
-                    return pd.DataFrame()
-            else:
-                st.info("👆 Please upload the dataset file to continue.")
-                return pd.DataFrame()
         
         if df is None or df.empty:
             st.error("⚠️ Dataset is empty. Please check your data file.")
